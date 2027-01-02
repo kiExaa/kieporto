@@ -18,8 +18,21 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    @stack('head')
 </head>
 <body>
+    @yield('intro')
+
+    {{-- Lapisan background hidup (dekoratif) --}}
+    <div class="bg" aria-hidden="true">
+        <div class="bg-base"></div>
+        <div class="orb orb-1" data-depth="0.9"><span></span></div>
+        <div class="orb orb-2" data-depth="0.5"><span></span></div>
+        <div class="orb orb-3" data-depth="1.3"><span></span></div>
+        <canvas class="bg-canvas" id="bg-canvas"></canvas>
+        <div class="bg-mouse" id="bg-mouse"></div>
+    </div>
+
     <a class="skip-link" href="#main">Lewati ke konten</a>
 
     <header class="site-header">
@@ -62,7 +75,7 @@
         </div>
     </footer>
 
-    {{-- Penampil gambar layar penuh (dipakai screenshot project dan sertifikat) --}}
+    {{-- Penampil gambar layar penuh (dipakai screenshot project, sertifikat, dan galeri World) --}}
     <dialog class="viewer" id="viewer" aria-label="Penampil gambar">
         <div class="viewer-stage">
             <img data-viewer-img alt="">
@@ -78,5 +91,9 @@
 
     <script src="{{ asset('js/site.js') }}" defer></script>
     <script src="{{ asset('js/viewer.js') }}" defer></script>
+    <script src="{{ asset('js/background.js') }}" defer></script>
+    <script src="{{ asset('js/cursor.js') }}" defer></script>
+    <script src="{{ asset('js/reveal.js') }}" defer></script>
+    @stack('scripts')
 </body>
 </html>
